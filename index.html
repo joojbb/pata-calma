@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xixi no Lugar Certo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, de tutor pra tutor; oferta clara, sem pressa falsa nem promessa de saúde
+   IDEA: o quadro de rotina preso na geladeira com ímãs; a oferta é a porta da geladeira cheia
+   PICTURE: sala de apartamento em SVG, cãozinho no tapete higiênico, trilha de patinhas
+   COLOUR and TYPE: céu #e6f1fa, azul-noite #1b2a4a, amarelo tapete #ffd35c, tomate #e4573d só na compra; Baloo 2 + Nunito Sans
+   LAYOUT: preço e botão no topo; cena → solução; pilha de valor; 3 passos; garantia; aviso; dúvidas; compra; barra fixa no celular */
+:root{color-scheme:light dark;--bg:light-dark(#e6f1fa,#101a2e);--ink:light-dark(#1b2a4a,#eaf1fb);--soft:light-dark(#4a5a78,#aab8d0);--card:light-dark(#ffffff,#18243d);--sun:#ffd35c;--tom:#e4573d;--line:light-dark(#c9dcec,#2a3a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+p{margin:0}
+.band{padding:clamp(40px,5.5vw,80px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.lead{font-size:19px;color:var(--soft);max-width:36em;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:999px;background:var(--tom);color:#fff;font:800 20px/1.2 "Baloo 2",sans-serif;text-decoration:none;box-shadow:0 6px 0 #a8341f;transition:transform .12s;text-align:center}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #a8341f}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;padding:18px max(5vw,16px) 0;font:800 22px "Baloo 2",sans-serif}
+.top svg{width:34px;height:34px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,62px);font-weight:800}
+.hero .sub{margin-top:18px;font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:34em}
+.got{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-weight:700}
+.got li{display:flex;gap:10px;align-items:center}
+.got li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px #ffd35c55}
+.buy{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.price{font:800 36px/1 "Baloo 2",sans-serif;white-space:nowrap}
+.price small{display:block;font:600 14px "Nunito Sans",sans-serif;color:var(--soft);margin-top:4px}
+.trust{margin-top:16px;font-size:15px;color:var(--soft)}
+.scene{width:100%;aspect-ratio:1/0.86;border-radius:28px;overflow:hidden;background:#cfe4f4;box-shadow:0 18px 40px -22px #1b2a4a80}
+.scene svg{width:100%;height:100%;display:block}
+.tail{transform-origin:318px 300px;animation:wag 1.4s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.scene{order:-1;aspect-ratio:1/0.72}}
+</style>
+<header class="top" aria-label="Pata Calma">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ffd35c"/><g fill="#1b2a4a"><ellipse cx="20" cy="25" rx="7" ry="6"/><ellipse cx="11.5" cy="17" rx="3" ry="3.8"/><ellipse cx="17" cy="12" rx="3" ry="3.8"/><ellipse cx="23" cy="12" rx="3" ry="3.8"/><ellipse cx="28.5" cy="17" rx="3" ry="3.8"/></g></svg>
+  Pata Calma
+</header>
+<section class="band" id="topo">
+  <div class="wrap hero">
+    <div>
+      <h1>Chega de xixi fora do lugar.</h1>
+      <p class="sub">Ensine seu cãozinho a fazer xixi no lugar certo, mesmo morando em apartamento. Rotina passo a passo e dois quadros prontos pra família inteira seguir junto.</p>
+      <ul class="got">
+        <li>Guia em PDF com a rotina completa</li>
+        <li>Quadro da geladeira pronto pra imprimir</li>
+        <li>Quadro de horários pra achar o padrão do seu cão</li>
+      </ul>
+      <div class="buy">
+        <a class="btn" href="https://pay.kiwify.com.br/39myCC0">Quero ensinar meu cão</a>
+        <div class="price">R$29,90<small>pagamento único, acesso na hora</small></div>
+      </div>
+      <p class="trust">7 dias de garantia: se não fizer sentido pra você, recebe 100% de volta.</p>
+    </div>
+    <div class="scene" role="img" aria-label="Cãozinho sentado no tapete higiênico na sala de um apartamento, com o quadro de rotina na parede">
+      <svg viewBox="0 0 520 450" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ebf8"/><stop offset="1" stop-color="#c3dcef"/></linearGradient>
+          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7c79a"/><stop offset="1" stop-color="#cfa877"/></linearGradient>
+          <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>
+          <g id="paw"><ellipse cx="0" cy="4" rx="7" ry="6"/><circle cx="-7" cy="-5" r="3"/><circle cx="-2" cy="-9" r="3"/><circle cx="4" cy="-9" r="3"/><circle cx="8" cy="-4" r="3"/></g>
+        </defs>
+        <rect width="520" height="290" fill="url(#wall)"/>
+        <rect x="300" y="40" width="160" height="150" rx="10" fill="#fff"/>
+        <rect x="310" y="50" width="140" height="130" rx="6" fill="url(#win)"/>
+        <path d="M380 50v130M310 115h140" stroke="#fff" stroke-width="8"/>
+        <circle cx="420" cy="88" r="20" fill="#fff" opacity=".7"/>
+        <g transform="rotate(-3 135 145)">
+          <rect x="40" y="70" width="190" height="150" rx="14" fill="#fff"/>
+          <circle cx="70" cy="80" r="9" fill="#e4573d"/><circle cx="200" cy="80" r="9" fill="#ffd35c"/>
+          <rect x="62" y="104" width="120" height="12" rx="6" fill="#1b2a4a"/>
+          <g fill="#c9dcec"><rect x="62" y="132" width="146" height="9" rx="4.5"/><rect x="62" y="152" width="126" height="9" rx="4.5"/><rect x="62" y="172" width="138" height="9" rx="4.5"/><rect x="62" y="192" width="96" height="9" rx="4.5"/></g>
+          <g fill="#ffd35c"><circle cx="196" cy="156" r="6"/><circle cx="210" cy="176" r="6"/></g>
+        </g>
+        <rect y="290" width="520" height="160" fill="url(#floor)"/>
+        <path d="M0 290h520" stroke="#b48c5e" stroke-width="4"/>
+        <g fill="#b8925f" opacity=".55">
+          <use href="#paw" transform="translate(70 420) rotate(-20)"/><use href="#paw" transform="translate(120 395) rotate(10) scale(.9)"/><use href="#paw" transform="translate(160 375) rotate(-15) scale(.85)"/><use href="#paw" transform="translate(205 360) rotate(20) scale(.8)"/>
+        </g>
+        <ellipse cx="320" cy="388" rx="148" ry="30" fill="#8f6a40" opacity=".25"/>
+        <path d="M190 340 L440 330 L470 392 L170 404 Z" fill="#ffffff"/>
+        <path d="M204 346 L428 337 L452 386 L188 397 Z" fill="#bfe2f5"/>
+        <path d="M204 346 L428 337 L452 386 L188 397 Z" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 12"/>
+        <g>
+          <ellipse cx="300" cy="382" rx="62" ry="10" fill="#1b2a4a" opacity=".18"/>
+          <path class="tail" d="M318 300 q38 -20 46 -48" fill="none" stroke="#f2a24a" stroke-width="11" stroke-linecap="round"/>
+          <path d="M252 378 q-6 -70 46 -88 q44 -6 54 40 q6 30 -4 48 z" fill="#f2a24a"/>
+          <path d="M276 378 q0 -42 22 -52 q20 6 20 52 z" fill="#fff4e4"/>
+          <ellipse cx="270" cy="378" rx="16" ry="8" fill="#fff4e4"/><ellipse cx="326" cy="378" rx="16" ry="8" fill="#fff4e4"/>
+          <circle cx="292" cy="250" r="44" fill="#f2a24a"/>
+          <path d="M252 222 q-22 6 -18 52 q16 -6 28 -28 z" fill="#c9762c"/>
+          <path d="M332 222 q22 6 18 52 q-16 -6 -28 -28 z" fill="#c9762c"/>
+          <ellipse cx="292" cy="268" rx="24" ry="18" fill="#fff4e4"/>
+          <circle cx="276" cy="244" r="5.5" fill="#1b2a4a"/><circle cx="308" cy="244" r="5.5" fill="#1b2a4a"/>
+          <circle cx="278" cy="242" r="1.8" fill="#fff"/><circle cx="310" cy="242" r="1.8" fill="#fff"/>
+          <ellipse cx="292" cy="260" rx="7" ry="5" fill="#1b2a4a"/>
+          <path d="M286 270 q6 6 12 0" fill="none" stroke="#1b2a4a" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M262 286 q30 12 60 0" fill="none" stroke="#e4573d" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="292" cy="296" r="6" fill="#ffd35c"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+.pains{background:var(--card)}
+.pairs{display:grid;gap:14px;margin-top:30px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:center;padding:18px 20px;border-radius:18px;background:var(--bg)}
+.pair .was{color:var(--soft)}
+.pair .now{font-weight:700}
+.pair svg{width:34px;height:34px}
+@media(max-width:700px){.pair{grid-template-columns:1fr;gap:6px}.pair svg{transform:rotate(90deg);width:26px;height:26px}}
+</style>
+<section class="band pains" id="cena">
+  <div class="wrap">
+    <h2>Se isso acontece na sua casa, o guia foi feito pra você</h2>
+    <p class="lead">Cada problema comum de quem cria cachorro pequeno em apartamento tem uma parte do guia pra resolver.</p>
+    <div class="pairs" id="pairs"></div>
+  </div>
+</section>
+
+<style>
+.stack .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.fridge{position:relative;background:var(--card);border-radius:26px;padding:34px clamp(20px,3vw,34px);box-shadow:0 18px 40px -26px #1b2a4a90}
+.item{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:2px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.mag{width:30px;height:30px;border-radius:50%;background:var(--tom);box-shadow:inset -3px -4px 0 #0002;margin-top:2px}
+.item:nth-child(2) .mag{background:var(--sun)}.item:nth-child(3) .mag{background:#5b8fd1}.item:nth-child(4) .mag{background:#8fc79b}
+.item h3{font-size:23px}
+.item .tag{font-size:14px;font-weight:700;color:var(--soft)}
+.item p{color:var(--soft);margin-top:4px}
+.total{margin-top:14px;padding-top:20px;border-top:3px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.total b{font:800 34px "Baloo 2",sans-serif;white-space:nowrap}
+.why p+p{margin-top:14px}
+.why p{font-size:18px}
+@media(max-width:860px){.stack .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band stack" id="dentro">
+  <div class="wrap">
+    <div class="why">
+      <h2>Tudo o que você leva hoje</h2>
+      <p class="lead">O guia ensina o caminho. Os quadros fazem a rotina acontecer todo dia, mesmo quando quem cuida do cão não é você.</p>
+      <p style="margin-top:22px">Muita gente tenta ensinar o xixi e desiste porque cada pessoa da casa faz de um jeito. Com o quadro na geladeira, todo mundo segue os mesmos passos.</p>
+      <p>E o quadro de horários mostra o padrão do seu cão. Quando você sabe a hora que ele costuma ir, fica muito mais fácil levar ele pro lugar certo antes do acidente.</p>
+    </div>
+    <div class="fridge">
+      <div class="item"><span class="mag" aria-hidden="true"></span><div><span class="tag">O guia em PDF</span><h3>Xixi no Lugar Certo</h3><p>O passo a passo da rotina, como escolher e posicionar o lugar do xixi e o que fazer quando acontece um acidente.</p></div></div>
+      <div class="item"><span class="mag" aria-hidden="true"></span><div><span class="tag">Bônus 1</span><h3>Quadro da geladeira</h3><p>Pra imprimir e colar, com os passos do dia. Assim todo mundo da casa faz igual.</p></div></div>
+      <div class="item"><span class="mag" aria-hidden="true"></span><div><span class="tag">Bônus 2</span><h3>Quadro de horários</h3><p>Pra registrar as saídas e ver o padrão do seu cão.</p></div></div>
+      <div class="item"><span class="mag" aria-hidden="true"></span><div><span class="tag">Bônus 3</span><h3>Garantia de 7 dias</h3><p>Você testa a rotina em casa sem risco.</p></div></div>
+      <div class="total"><span>Tudo junto, pagamento único</span><b>R$29,90</b></div>
+      <div style="margin-top:20px"><a class="btn" style="width:100%" href="https://pay.kiwify.com.br/39myCC0">Quero o guia e os quadros</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{background:var(--card)}
+.steps ol{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.steps li{counter-increment:s;padding:24px;border-radius:20px;background:var(--bg)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 24px "Baloo 2";margin-bottom:12px}
+.steps h3{font-size:23px;margin-bottom:6px}
+.steps p{color:var(--soft)}
+@media(max-width:760px){.steps ol{grid-template-columns:1fr}}
+</style>
+<section class="band steps" id="como">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <ol>
+      <li><h3>Você compra</h3><p>Pagamento único de R$29,90 no checkout seguro da Kiwify.</p></li>
+      <li><h3>Recebe na hora</h3><p>O acesso chega no seu e-mail. Na área de membros você baixa o PDF e os dois quadros.</p></li>
+      <li><h3>Começa hoje</h3><p>Imprime o quadro, cola na geladeira e a família inteira segue a mesma rotina.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.fit .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.col{padding:28px;border-radius:22px;background:var(--card)}
+.col h3{font-size:26px;margin-bottom:14px}
+.col ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.col li{display:flex;gap:12px;align-items:flex-start}
+.col li svg{flex:none;width:24px;height:24px;margin-top:3px}
+.col.no{background:transparent;border:2px solid var(--line)}
+@media(max-width:760px){.fit .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band fit" id="para-quem">
+  <div class="wrap">
+    <div class="col">
+      <h3>É pra você se</h3>
+      <ul id="yes"></ul>
+    </div>
+    <div class="col no">
+      <h3>Não é pra você se</h3>
+      <ul id="no"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.promise{background:var(--sun);color:#1b2a4a}
+.promise .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.seal{width:clamp(120px,15vw,160px);aspect-ratio:1;border-radius:50%;background:#1b2a4a;color:#ffd35c;display:grid;place-content:center;text-align:center;font:800 50px/0.9 "Baloo 2",sans-serif;box-shadow:0 0 0 8px #ffd35c,0 0 0 11px #1b2a4a}
+.seal small{font-size:19px}
+.promise p{font-size:19px;max-width:38em;margin-top:10px}
+@media(max-width:600px){.promise .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band promise" id="garantia">
+  <div class="wrap">
+    <div class="seal" aria-hidden="true">7<small>dias</small></div>
+    <div>
+      <h2>Teste a rotina em casa por 7 dias</h2>
+      <p>Compre, leia o guia e comece a rotina. Se em 7 dias você achar que não fez sentido pra você, peça o reembolso pela Kiwify e recebe 100% do seu dinheiro de volta. Sem explicação. O risco é todo nosso.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.vet .box{max-width:820px;margin:0 auto;display:flex;gap:18px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px}
+.vet svg{flex:none;width:44px;height:44px}
+.vet h3{font-size:24px;margin-bottom:6px}
+</style>
+<section class="band vet" id="aviso">
+  <div class="box">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#e4573d"/><rect x="18.5" y="10" width="7" height="24" rx="2" fill="#fff"/><rect x="10" y="18.5" width="24" height="7" rx="2" fill="#fff"/></svg>
+    <div>
+      <h3>Aviso importante</h3>
+      <p>Este guia não substitui um veterinário. Se o seu cão tiver sangue na urina, dificuldade para urinar ou xixi em excesso, procure um veterinário antes de seguir a rotina.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq .wrap{max-width:820px}
+.faq details{background:var(--card);border-radius:16px;margin-top:12px;padding:0 20px}
+.faq summary{cursor:pointer;min-height:56px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font:800 26px "Baloo 2";color:var(--tom)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:18px;color:var(--soft)}
+</style>
+<section class="band faq" id="duvidas">
+  <div class="wrap">
+    <h2>Dúvidas rápidas</h2>
+    <div id="qa"></div>
+  </div>
+</section>
+
+<style>
+.end{background:#1b2a4a;color:#eaf1fb;text-align:center}
+.end h2{color:#fff}
+.end p{margin:14px auto 28px;max-width:32em;color:#b9c7e0;font-size:18px}
+.foot{padding:22px 16px 110px;text-align:center;font-size:14px;color:var(--soft)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -8px 24px -12px #1b2a4a80;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar b{font:800 24px "Baloo 2";white-space:nowrap}
+.bar .btn{min-height:48px;font-size:17px;padding:0 20px}
+@media(max-width:760px){.bar{display:flex}}
+</style>
+<section class="band end" id="comprar">
+  <h2>Comece a rotina hoje</h2>
+  <p>Guia em PDF, quadro da geladeira e quadro de horários. R$29,90, pagamento único, com 7 dias de garantia.</p>
+  <a class="btn" href="https://pay.kiwify.com.br/39myCC0">Quero ensinar meu cão</a>
+</section>
+<footer class="foot">Pata Calma. Guias práticos pra quem tem cachorro pequeno.</footer>
+<div class="bar" id="bar" aria-hidden="true"><b>R$29,90</b><a class="btn" href="https://pay.kiwify.com.br/39myCC0" tabindex="-1">Quero o guia</a></div>
+
+<script>
+{
+  const arrow='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ffd35c"/><path d="M10 17h13M18 11l6 6-6 6" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const pairs=[
+    ['Xixi no tapete, no piso e no sofá','Uma rotina passo a passo pra ensinar onde é o lugar certo'],
+    ['Você não sabe onde colocar o tapete higiênico','Como escolher e posicionar o lugar do xixi no apartamento'],
+    ['Cada pessoa da casa ensina de um jeito','O quadro da geladeira com os passos do dia pra todo mundo seguir'],
+    ['Os acidentes parecem acontecer do nada','O quadro de horários pra ver o padrão do seu cão'],
+    ['Aconteceu de novo e você não sabe o que fazer','O que fazer quando acontece um acidente']
+  ];
+  document.getElementById('pairs').innerHTML=pairs.map(([a,b])=>`<div class="pair"><span class="was">${a}</span>${arrow}<span class="now">${b}</span></div>`).join('');
+  const ok='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ffd35c"/><path d="M7 12.5l3 3 7-7.5" fill="none" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const x='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#c9dcec"/><path d="M8 8l8 8M16 8l-8 8" stroke="#1b2a4a" stroke-width="3" stroke-linecap="round"/></svg>';
+  const yes=['Tem um cão de porte pequeno','Mora em apartamento','Cansou de limpar xixi no piso, no tapete e no sofá','Tem um filhote começando ou um adulto que ainda não aprendeu'];
+  const no=['Seu cão é de porte grande: o guia não foi feito pra ele','Seu cão tem sangue na urina, dificuldade pra urinar ou xixi em excesso: aí o caminho é o veterinário','Você quer um resultado sem seguir rotina nenhuma'];
+  document.getElementById('yes').innerHTML=yes.map(t=>`<li>${ok}<span>${t}</span></li>`).join('');
+  document.getElementById('no').innerHTML=no.map(t=>`<li>${x}<span>${t}</span></li>`).join('');
+  const qa=[
+    ['Como eu recebo o guia?','Logo depois da compra você recebe o acesso à área de membros da Kiwify no seu e-mail. Lá estão o PDF do guia e os dois quadros pra baixar.'],
+    ['É um pagamento só?','Sim. R$29,90 uma vez, sem mensalidade.'],
+    ['Em quantos dias meu cão aprende?','A rotina é feita pra ser seguida todos os dias, e o tempo de aprendizado muda de cão pra cão.'],
+    ['Serve pra cachorro grande?','Foi pensado para cães de porte pequeno. A rotina pode servir de base para outros portes, mas o guia não foi feito para eles.'],
+    ['Preciso imprimir os quadros?','É o melhor jeito, porque o quadro da geladeira fica à vista de todo mundo da casa. Mas você também pode usar no celular.'],
+    ['E se não fizer sentido pra mim?','Você tem 7 dias pra pedir o reembolso pela Kiwify e recebe 100% de volta.']
+  ];
+  document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+  const bar=document.getElementById('bar'),top=document.getElementById('topo'),end=document.getElementById('comprar');
+  let seenTop=true,seenEnd=false;
+  const sync=()=>bar.classList.toggle('on',!seenTop&&!seenEnd);
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.target===top)seenTop=e.isIntersecting;else seenEnd=e.isIntersecting}sync()});
+  io.observe(top);io.observe(end);
+}
+</script>
+</body>
+</html>
